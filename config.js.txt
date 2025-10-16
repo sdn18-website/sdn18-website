@@ -1,0 +1,35 @@
+// ===============================
+// KONFIGURASI WEBSITE SEKOLAH
+// SD Negeri 18 Pulau Burungloe II
+// ===============================
+
+// URL Web App Google Apps Script milik Bapak
+const SHEET_WEBAPP_URL = "https://script.google.com/macros/s/AKfycbxWK3ymyPyLYdMbwtHfTAiSUlKDMTxxenUEzjiPBZBkjp2N3VfnVnGGt1FQAaldFxhN/exec";
+
+// Fungsi umum untuk mengirim data ke Google Sheet
+async function simpanData(data) {
+  try {
+    const response = await fetch(SHEET_WEBAPP_URL + "?action=add", {
+      method: "POST",
+      mode: "cors",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify(data),
+    });
+    const text = await response.text();
+    alert("? " + text);
+  } catch (error) {
+    alert("? Gagal menyimpan data: " + error);
+  }
+}
+
+// Fungsi umum untuk membaca data dari Google Sheet
+async function ambilData() {
+  try {
+    const response = await fetch(SHEET_WEBAPP_URL + "?action=read");
+    const data = await response.json();
+    return data;
+  } catch (error) {
+    alert("? Gagal mengambil data: " + error);
+    return [];
+  }
+}

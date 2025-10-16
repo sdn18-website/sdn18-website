@@ -1,0 +1,34 @@
+<!doctype html><html lang="id"><head><meta charset="utf-8"/><meta name="viewport" content="width=device-width,initial-scale=1"/><title>SDN 18</title><link rel="stylesheet" href="assets/css/style.css"/></head><body>
+<header class="header"><div class="container"><div style="display:flex;gap:12px;align-items:center"><img src="assets/img/logo.png" style="width:56px;height:56px;border-radius:8px"/><div><h1 style="margin:0">SD Negeri 18 Pulau Burungloe II</h1><div style="font-size:0.9rem">Keimanan, Kewargaan, Bernalar Kritis, Kreatif</div></div></div></div></header>
+<main class="container"><div class="card" id="slider"><img src="assets/img/literasi.jpg" style="width:100%;display:none;border-radius:8px"/>
+<img src="assets/img/upacara.jpg" style="width:100%;display:none;border-radius:8px"/>
+<img src="assets/img/gotongroyong.jpg" style="width:100%;display:none;border-radius:8px"/>
+<img src="assets/img/kelas.jpg" style="width:100%;display:none;border-radius:8px"/>
+<img src="assets/img/lomba.jpg" style="width:100%;display:none;border-radius:8px"/><div style="position:absolute;top:18px;left:18px;color:white;font-weight:700">Selamat Datang di SD Negeri 18 Pulau Burungloe II</div></div>
+<div class="card" style="margin-top:18px;text-align:center"><h2>Sambutan Kepala Sekolah</h2><p id="sambutan">Assalamu'alaikum... (contoh sambutan)</p><div style="margin-top:12px"><button class="btn" onclick="document.getElementById('visi').scrollIntoView({behavior:'smooth'})">Lihat Visi & Misi Sekolah</button></div></div>
+<section id="visi" class="card" style="margin-top:18px"><h3>Visi, Misi & Tujuan</h3><p id="visiText">Visi: Terwujudnya Sekolah Unggul Berkarakter...</p><ul><li>Menumbuhkan keimanan</li><li>Mengembangkan kreativitas</li></ul></section></main>
+<button id="backTop" style="display:none;position:fixed;right:20px;bottom:20px;width:48px;height:48px;border-radius:999px;background:linear-gradient(90deg,#1E3A8A,#DC2626);color:white;border:none">↑</button>
+<div id="music" style="position:fixed;right:20px;bottom:80px;width:48px;height:48px;background:white;border-radius:999px;display:flex;align-items:center;justify-content:center;box-shadow:0 6px 18px rgba(0,0,0,0.1);cursor:pointer">▶</div>
+<footer class="footer"><div>© 2025 SD Negeri 18 Pulau Burungloe II — Abdul Rahman, S.Pd</div><div id="ft"></div></footer>
+<script src="config.js"></script>
+<script>
+/* slider */
+const slides = document.querySelectorAll('#slider img'); let si=0;
+function show(i){ slides.forEach((s)=>{s.style.display='none';s.style.opacity=0}); slides[i].style.display='block'; setTimeout(()=>slides[i].style.opacity=1,50);}
+if(slides.length){ show(0); setInterval(()=>{si=(si+1)%slides.length; show(si);},5000);}
+
+/* back top */
+const back = document.getElementById('backTop'); window.addEventListener('scroll', ()=>{ if(window.scrollY>300) back.style.display='block'; else back.style.display='none';}); back.addEventListener('click', ()=>window.scrollTo({top:0,behavior:'smooth'}));
+
+/* footer time WITA */
+function t(){ try{ const now=new Date(); const opt={weekday:'long',year:'numeric',month:'long',day:'numeric',hour:'2-digit',minute:'2-digit',second:'2-digit',hour12:false,timeZone:'Asia/Makassar'}; document.getElementById('ft').textContent = new Intl.DateTimeFormat('id-ID',opt).format(now)+' WITA';}catch(e){} }
+t(); setInterval(t,60000);
+
+/* music control with resume */
+const musicBtn = document.getElementById('music'); let audio = new Audio('assets/music/islami-soft.mp3'); audio.loop=true; audio.volume=0.5;
+let playing=false; const k='sd18_pos';
+try{ audio.currentTime = parseFloat(localStorage.getItem(k) || '0'); }catch(e){}
+musicBtn.addEventListener('click', ()=>{ if(!playing){ audio.play().catch(()=>{}); musicBtn.textContent='⏸'; playing=true; } else { audio.pause(); musicBtn.textContent='▶'; playing=false; try{ localStorage.setItem(k,audio.currentTime.toString()); }catch(e){} } });
+setInterval(()=>{ if(playing) try{ localStorage.setItem(k,audio.currentTime.toString()); }catch(e){} },2000);
+</script>
+</body></html>

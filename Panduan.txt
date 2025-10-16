@@ -1,0 +1,10 @@
+Panduan Menghubungkan Website ke Google Sheet (Ringkas)
+
+1. Buat Google Sheet baru, ganti nama menjadi DataSekolah_SD18
+2. Ubah nama sheet jadi DataSekolah dan isikan header:
+   Kategori,Nama,Deskripsi,Link,Tanggal,Uploader
+3. Import file DataSekolah_SD18.csv dari paket ini (File -> Import)
+4. Buka Extensions -> Apps Script, buat file baru, tempelkan isi google_apps_script.gs dari paket ini
+5. Deploy -> New deployment -> Web app -> Access: Anyone
+6. Salin URL Web App, buka file config.js di folder website, isi SHEET_WEBAPP_URL = "URL_Anda"
+7. Buka admin.html untuk mengelola data (login: admin / 12345)
